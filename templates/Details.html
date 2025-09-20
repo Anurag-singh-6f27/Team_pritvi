@@ -1,0 +1,189 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crop Weather Advisor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    
+
+
+  <link rel="stylesheet" href="/static/details.css" />
+</head>
+<body>
+
+    <h1>Future Farming <span>Advisor<span></h1>
+
+
+    <div class="container">
+        <div class="location"> <div class="icon">📍</div> 
+            <h2>Select Your Location</h2> 
+            <p>Choose your state and district to get accurate weather and soil recommendations</p>
+        <!-- Step 1 -->
+        <div id="step1">
+            <h2>Step 1: Enter City Name to Move Forward..</h2>
+            <label for="city">City Name:</label>
+            <input type="text" id="city" placeholder="Enter City Name" />
+
+        <button onclick="getWeather()">Next</button>
+        </div>
+
+        <!-- Step 2 -->
+        
+            <div id="step2">
+                <form action="/predict" method="POST">
+                    <h2>Step 2: Crop Growing Conditions</h2>
+
+                    <!--<label for="season">Past Crop:</label>
+                    <select id="past_crop">
+                        <option value="Rice">🌾 Rice</option>
+                        <option value="Wheat">🌱 Wheat</option>
+                        <option value="Maize">🍃 Maize</option>
+                    </select>
+
+                    <label for="season">Season:</label>
+                    <select id="season">
+                        <option value="Kharif">🌾 Kharif</option>
+                        <option value="Rabi">🌱 Rabi</option>
+                        <option value="Zaid">🍃 Zaid</option>
+                    </select>-->
+
+                    <label for="past_crops_last3">Past Crops (last 3):</label>
+                    <input type="text" name="past_crops_last3" placeholder="rice|wheat|maize" required>
+
+                    <label for="irrigation_type">Irrigation Type:</label>
+                    <select name="irrigation_type" required>
+                    <option value="Irrigated">Irrigated</option>
+                    <option value="Rainfed">Rainfed</option>
+                    </select>
+
+                    <label for="soil_texture">Soil Texture:</label>
+                    <select name="soil_texture" required>
+                    <option value="Sandy">Sandy</option>
+                    <option value="Loamy">Loamy</option>
+                    <option value="Clayey">Clayey</option>
+                    </select>
+
+                    <label for="temperature">Temperature (°C):</label>
+                    <input type="text" id="temp_7d_avg_C" name="temp_7d_avg_C" readonly />
+
+                    <label for="humidity">Humidity (%):</label>
+                    <input type="text" id="humidity_7d_avg_pct" name="humidity_7d_avg_pct" readonly />
+
+                    <label for="wind">Wind Speed (km/h):</label>
+                    <input type="text" id="wind" readonly />
+
+                    <label for="rainfall">Rainfall (mm):</label>
+                    <input type="text" id="rainfall_7d_mm" name="rainfall_7d_mm" readonly />
+
+                    <!--<label for="soil_texture">Soil Texture:</label>
+                    <input type="text" id="soil_texture" placeholder="e.g., Loamy, Sandy" >-->
+
+                    <label for="soil_ph">Soil pH:</label>
+                    <input type="number" step="0.1" id="soil_ph" name="soil_ph" required>
+
+                    <label for="soil_N">Nitrogen:</label>
+                    <input type="number" id="soil_N" name="soil_N" required>
+
+                    <label for="soil_P">Phosphorus:</label>
+                    <input type="number" id="soil_P" name="soil_P" required>
+
+                    <label for="soil_K">Potassium:</label>
+                    <input type="number" id="soil_K" name="soil_K" required>
+
+                    <!--<label for="market_price_per_qtl">market_price_per_qtl:</label>
+                    <input type="text" id="market_price_per_qtl">
+
+                    <label for="sustainability_score">sustainability_score:</label>
+                    <input type="text" id="sustainability_score">-->
+
+                    <!--<a href="/crop_result" class="btn"><button type="submit">Submit</button></a>-->
+                    <button type="submit">Submit</button>
+                    <button onclick="getWeather()">Back</button>
+                </form>
+        </div>
+    </div>
+
+    <!-- Chatbot Button -->
+     
+    <a href="/chat">
+    <div id="chatbot-btn">
+    <i class="fas fa-comments"></i>
+    <span>Chat with AI</span>
+    </div>
+    </a>
+
+
+    <script>
+        const apiKey = "28199f71d2e4c17ff1f88358e64e172a";
+        const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+        // Static weekly average rainfall per city
+        const weeklyRainfall = {
+        "Nagpur": 85,
+        "Mumbai": 120,
+        "Delhi": 30,
+        "Chennai": 95,
+        "Kolkata": 110,
+        "Pune": 70,
+        "Bengaluru": 60,
+        "Hyderabad": 65
+        };
+
+        function getWeeklyRain(city) {
+        const normalized = city.trim().toLowerCase();
+        for (let key in weeklyRainfall) {
+            if (key.toLowerCase() === normalized) {
+            return weeklyRainfall[key];
+            }
+        }
+        return "0";
+        }
+
+        async function getWeather() {
+        const cityInput = document.getElementById("city").value.trim();
+        if (!cityInput) {
+            alert("Please enter a city name.");
+            return;
+        }
+
+        try {
+            const response = await fetch(apiUrl + cityInput + `&appid=${apiKey}`);
+            const data = await response.json();
+
+            if (data.cod === "404") {
+            alert("City not found.");
+            return;
+            }
+
+            // Fill data
+            document.getElementById("temp_7d_avg_C").value = Math.round(data.main.temp);
+            document.getElementById("humidity_7d_avg_pct").value = data.main.humidity;
+            document.getElementById("wind").value = data.wind.speed;
+            document.getElementById("rainfall_7d_mm").value = getWeeklyRain(data.name);
+
+            // Show Step 2
+            document.getElementById("step1").style.display = "none";
+            document.getElementById("step2").style.display = "block";
+
+        } catch (error) {
+            alert("Error fetching weather data.");
+            console.error(error);
+        }
+        }
+    </script>
+</body>
+</html>

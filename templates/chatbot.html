@@ -1,0 +1,568 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI ChatBot</title>
+  <link rel="stylesheet" href="/static/gov.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+    }
+
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-height: 100vh;
+    }
+
+    .chat-header {
+      background: #3b82f6;
+      color: white;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      background: #eef2f7;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 10px;
+      max-width: 70%;
+      word-wrap: break-word;
+    }
+
+    .user-message {
+      background: #3b82f6;
+      color: white;
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .bot-message {
+      background: #ffffff;
+      color: #333;
+      border: 1px solid #ddd;
+    }
+
+    .chat-footer {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-top: 1px solid #ddd;
+      background: white;
+    }
+
+    #userInput {
+      flex: 1;
+      resize: none;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+      max-height: 120px; /* prevent over-expanding */
+      overflow-y: auto;
+    }
+
+    .chat-footer button {
+      margin-left: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #3b82f6;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">🤖 AI ChatBot</div>
+
+    <div class="chat-body" id="chat-body">
+      <div class="message bot-message">Hello! How can I assist you today?</div>
+    </div>
+
+    <div class="chat-footer">
+      <input type="text" id="userInput" placeholder="Type your message..." />
+      <button onclick="sendMessage()">
+        Send <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById('userInput');
+      const message = input.value.trim();
+      if (message === '') return;
+
+      const chatBody = document.getElementById('chat-body');
+
+      // Show user message
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message user-message';
+      userMsg.textContent = message;
+      chatBody.appendChild(userMsg);
+
+      input.value = '';
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      // Show typing indicator
+      const botMsg = document.createElement('div');
+      botMsg.className = 'message bot-message';
+      botMsg.textContent = "Typing...";
+      chatBody.appendChild(botMsg);
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      try {
+        const res = await fetch("/chatbot", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message })
+        });
+
+        const data = await res.json();
+        botMsg.textContent = data.response;
+      } catch (err) {
+        botMsg.textContent = "⚠️ Error connecting to assistant.";
+        console.error(err);
+      }
+
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // Press Enter to send
+    document.getElementById("userInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>-->
+
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI ChatBot</title>
+  <link rel="stylesheet" href="/static/gov.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+    }
+
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-height: 100vh;
+    }
+
+    .chat-header {
+      background: #3b82f6;
+      color: white;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      background: #eef2f7;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 10px;
+      max-width: 70%;
+      word-wrap: break-word;
+    }
+
+    .user-message {
+      background: #3b82f6;
+      color: white;
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .bot-message {
+      background: #ffffff;
+      color: #333;
+      border: 1px solid #ddd;
+    }
+
+    .chat-footer {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-top: 1px solid #ddd;
+      background: white;
+    }
+
+    #userInput {
+      flex: 1;
+      resize: none;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+      max-height: 120px; /* prevent over-expanding */
+      overflow-y: auto;
+    }
+
+    .chat-footer button {
+      margin-left: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #3b82f6;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Prompt buttons style */
+    #prompt-buttons {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .prompt-button {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-size: 14px;
+      box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+      transition: background-color 0.2s;
+    }
+
+    .prompt-button:hover {
+      background-color: #e0efff;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">🤖 AI ChatBot</div>
+
+    <div class="chat-body" id="chat-body">
+      <div class="message bot-message">Hello! How can I assist you today?</div>
+
+      <!-- Prompt Buttons -->
+      <!--<div id="prompt-buttons">
+        <div class="prompt-button" onclick="sendPrompt('How to improve soil condition?')">How to improve soil condition?</div>
+        <div class="prompt-button" onclick="sendPrompt('What are the most effective methods for pest control on cabbage?')">Pest control on cabbage?</div>
+        <div class="prompt-button" onclick="sendPrompt('What is the best time to plant okra in north india?')">Best time to plant okra?</div>
+        <div class="prompt-button" onclick="sendPrompt('What are the most effective methods for pest control on mango tree?')">Pest control on mango tree?</div>
+      </div>
+    </div>
+
+    <div class="chat-footer">
+      <input type="text" id="userInput" placeholder="Type your message..." />
+      <button onclick="sendMessage()">
+        Send <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById('userInput');
+      const message = input.value.trim();
+      if (message === '') return;
+
+      const chatBody = document.getElementById('chat-body');
+
+      // Show user message
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message user-message';
+      userMsg.textContent = message;
+      chatBody.appendChild(userMsg);
+
+      input.value = '';
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      // Show typing indicator
+      const botMsg = document.createElement('div');
+      botMsg.className = 'message bot-message';
+      botMsg.textContent = "Typing...";
+      chatBody.appendChild(botMsg);
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      try {
+        const res = await fetch("/chatbot", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message })
+        });
+
+        const data = await res.json();
+        botMsg.textContent = data.response;
+      } catch (err) {
+        botMsg.textContent = "⚠️ Error connecting to assistant.";
+        console.error(err);
+      }
+
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function sendPrompt(promptText) {
+      const input = document.getElementById('userInput');
+      input.value = promptText;
+      document.getElementById("prompt-buttons").style.display = "none"; // Hide buttons after click (optional)
+      sendMessage();
+    }
+
+    // Press Enter to send
+    document.getElementById("userInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault(); // Prevent form submit or newline
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI ChatBot</title>
+  <link rel="stylesheet" href="/static/gov.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url('/static/images/home-1.jpg'); /* full page background */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    width: 100%;
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.chat-header {
+    background: #3b82f6;
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Transparent glass effect for chat area */
+.chat-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.6); /* semi-transparent white */
+    backdrop-filter: blur(6px); /* glass effect */
+    border-radius: 10px;
+    margin: 10px;
+}
+
+.message {
+    margin: 10px 0;
+    padding: 10px 15px;
+    border-radius: 10px;
+    max-width: 70%;
+    word-wrap: break-word;
+}
+
+.user-message {
+    background: #3b82f6;
+    color: white;
+    margin-left: auto;
+    text-align: right;
+}
+
+.bot-message {
+    background: #ffffff;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+/* Glass effect for footer */
+.chat-footer {
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    background: rgba(255, 255, 255, 0.7); /* transparent */
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Prompt buttons */
+#prompt-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-start;
+    margin-bottom: 10px;
+}
+
+.prompt-button {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 15px;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.prompt-button:hover {
+    background-color: #e0efff;
+    transform: scale(1.05);
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+}
+
+#userInput {
+    flex: 1;
+    resize: none;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 14px;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+/* Send button */
+.chat-footer button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #3b82f6;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.chat-footer button:hover {
+    background: #2563eb;
+}
+
+    
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">🤖 Chat Bot</div>
+
+    <div class="chat-body" id="chat-body">
+      <div class="message bot-message">Hello! How can I assist you today?</div>
+    </div>
+
+    <!-- Prompt Buttons inside footer -->
+    <div id="prompt-buttons">
+      <div class="prompt-button" onclick="sendPrompt('How to improve soil condition?')">How to improve soil condition?</div>
+      <div class="prompt-button" onclick="sendPrompt('Pest control on cabbage?')">Pest control on cabbage pests?</div>
+      <div class="prompt-button" onclick="sendPrompt('Best time to plant okra in North India?')">Best time to plant okra in India?</div>
+      <div class="prompt-button" onclick="sendPrompt('Pest control on mango tree?')">Pest control on mango pests?</div>
+    </div>
+    <div class="chat-footer">
+
+      <!-- Input row -->
+      <div class="input-row">
+        <input type="text" id="userInput" placeholder="Type your message..." />
+        <button onclick="sendMessage()">
+          Send <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function sendMessage(optionalMessage = null) {
+      const input = document.getElementById('userInput');
+      const chatBody = document.getElementById('chat-body');
+      const message = optionalMessage || input.value.trim();
+      if (message === '') return;
+
+      // Show user message
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message user-message';
+      userMsg.textContent = message;
+      chatBody.appendChild(userMsg);
+      input.value = '';
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      // Show typing indicator
+      const botMsg = document.createElement('div');
+      botMsg.className = 'message bot-message';
+      botMsg.textContent = "Typing...";
+      chatBody.appendChild(botMsg);
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      try {
+        const res = await fetch("/chatbot", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message })
+        });
+
+        const data = await res.json();
+        botMsg.textContent = data.response;
+      } catch (err) {
+        botMsg.textContent = "⚠️ Error connecting to assistant.";
+        console.error(err);
+      }
+
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function sendPrompt(promptText) {
+      sendMessage(promptText);
+    }
+
+    document.getElementById("userInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
