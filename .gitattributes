@@ -1,1 +1,2 @@
 E:/Smart_Harvest/Smart_Harvest filter=lfs diff=lfs merge=lfs -text
+*.pkl filter=lfs diff=lfs merge=lfs -text
